@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #07090d;
+  color: #eaf2ff;
+  font-family: Inter, sans-serif;
+  overflow-x: hidden;
+}
+
+/* glowing background */
+.cyber-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at top left, rgba(0,229,255,.12), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(0,229,255,.08), transparent 30%),
+    #07090d;
+}
+
+/* grid overlay */
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* glow */
+.glow {
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.4);
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 20s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spinSlow 14s linear infinite reverse;
+}
+
+/* futuristic scan lines */
+
+.scan-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.015),
+    rgba(255,255,255,0.015) 1px,
+    transparent 2px,
+    transparent 5px
+  );
+  animation: scanMove 10s linear infinite;
+}
+
+@keyframes scanMove {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(30px);
+  }
+}
+
+.scanner-dot {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #00e5ff;
+  transform: translateX(-50%);
+  box-shadow: 0 0 20px rgba(0,229,255,.8);
+  animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+  0% {
+    transform: translateX(-50%) scale(1);
+  }
+
+  50% {
+    transform: translateX(-50%) scale(1.3);
+  }
+
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+.cursor-glow {
+  width: 20px;
+  height: 20px;
+  position: fixed;
+  border-radius: 999px;
+  background: rgba(0,229,255,.4);
+  pointer-events: none;
+  z-index: 9999;
+  filter: blur(8px);
+}
+
+.particle {
+  position: fixed;
+  bottom: -100px;
+  border-radius: 999px;
+  background: rgba(0,229,255,.15);
+  animation: floatParticle linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes floatParticle {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-120vh);
+  }
+}
